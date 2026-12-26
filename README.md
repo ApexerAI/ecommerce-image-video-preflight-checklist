@@ -1,5 +1,10 @@
 # 6 Free Browser-Local Tools & Pre-Upload Checklist for E-Commerce Images (2000×2000 White Padding ZIP, RGB 255, XMP/ICC & Video Safe Zones)
 
+> **🇨🇳 中文卖家速查入口（2026 电商视觉规范 + 按张付费避坑手册）**  
+> 如果你在运营 **淘宝 / 天猫、拼多多、抖店、京东、亚马逊、Shopify 或 TikTok Shop**，可直接阅读本仓库新增的中文完整手册 👉 **[《2026 国内与跨境电商主图、详情页与视频规范速查手册（附按张付费 4 条避坑清单）》](./docs/china-crossborder-visual-guide-2026.md)**。  
+> - 6 款免登录、文件不上传本地浏览器工具合集：[APEXER 免费电商浏览器工具合集](https://apexerai.com/free-tools?source=github_guide_2026)  
+> - 透明人民币按量计费与免登录预算测算器（¥9.90 起、积分永久有效、失败不扣费）：[APEXER 官网定价页](https://apexerai.com/pricing?source=github_guide_2026)
+
 > *Example & Disclosure Note: The product walkthrough below uses a **24-in-1 precision ratchet screwdriver bit set in a hinged ABS organizer case with laser-etched bit size markings (Example — not a live test)** to illustrate client-side verification mechanics. Full affiliation disclosure is included at the end.*
 
 If you list products on Amazon, Temu, Shopee, TikTok Shop, or Ozon, pre-upload visual cleanup is full of repetitive, deterministic chores:
