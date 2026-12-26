@@ -5,6 +5,8 @@
 > - 7 款免登录、文件不上传本地浏览器工具合集：[APEXER 免费电商浏览器工具合集](https://apexerai.com/free-tools?source=github_guide_2026)  
 > - 新增第 7 款详情页长图切图与 ZIP 打包工具（淘宝 `750px`/京东/拼多多/Amazon A+）：[详情页长图切图与 ZIP 打包工具](https://apexerai.com/tools/detail-page-image-slicer?source=github_guide_2026) ｜ 配套指南：[电商详情页长图切图实操指南](https://apexerai.com/blog/ecommerce-detail-page-long-image-slicer-guide?source=github_guide_2026)  
 > - 透明人民币按量计费、按张避坑指南与免登录预算测算器（¥9.90 起、积分永久有效、失败不扣费）：[APEXER 官网定价页](https://apexerai.com/pricing?source=github_guide_2026) ｜ [电商 AI 做图按张付费永久积分避坑指南](https://apexerai.com/blog/ecommerce-ai-pay-as-you-go-credits-guide?source=github_guide_2026)
+> - 🎬 **9:16 商品视频防包装小字变糊开源 Skill（Agent / 卖家可读）**：[**`skills/product-video-9x16-preflight/SKILL.md`**](./skills/product-video-9x16-preflight/SKILL.md)（含 `16:9→9:16` `31.6%` 保宽公式、淘宝商详不展示 `9:16` 边界与 5 步预检，直连本地 [商品视频安全区预览工具](https://apexerai.com/tools/product-video-safe-zone-preview?source=github_video_2026)）  
+> - 👕 **2026 视频防糊 + 服装鞋靴 AI 虚拟试穿 5 项保真核验清单（中文实操）**：[**`docs/video-anti-blur-and-apparel-qa-2026.md`**](./docs/video-anti-blur-and-apparel-qa-2026.md)（含平铺/挂拍 vs 鞋靴分流、领口/印花/小字/五金/光影核验表，直连 [服装虚拟试穿方案](https://apexerai.com/solutions/apparel-virtual-try-on?source=github_video_2026)）
 
 > *Example & Disclosure Note: The product walkthrough below uses a **24-in-1 precision ratchet screwdriver bit set in a hinged ABS organizer case with laser-etched bit size markings (Example — not a live test)** to illustrate client-side verification mechanics. Full affiliation disclosure is included at the end.*
 
