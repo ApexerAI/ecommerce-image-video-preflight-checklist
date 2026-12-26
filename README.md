@@ -7,6 +7,7 @@
 > - 透明人民币按量计费、按张避坑指南与免登录预算测算器（¥9.90 起、积分永久有效、失败不扣费）：[APEXER 官网定价页](https://apexerai.com/pricing?source=github_guide_2026) ｜ [电商 AI 做图按张付费永久积分避坑指南](https://apexerai.com/blog/ecommerce-ai-pay-as-you-go-credits-guide?source=github_guide_2026)
 > - 🎬 **9:16 商品视频防包装小字变糊开源 Skill（Agent / 卖家可读）**：[**`skills/product-video-9x16-preflight/SKILL.md`**](./skills/product-video-9x16-preflight/SKILL.md)（含 `16:9→9:16` `31.6%` 保宽公式、淘宝商详不展示 `9:16` 边界与 5 步预检，直连本地 [商品视频安全区预览工具](https://apexerai.com/tools/product-video-safe-zone-preview?source=github_video_2026)）  
 > - 👕 **2026 视频防糊 + 服装鞋靴 AI 虚拟试穿 5 项保真核验清单（中文实操）**：[**`docs/video-anti-blur-and-apparel-qa-2026.md`**](./docs/video-anti-blur-and-apparel-qa-2026.md)（含平铺/挂拍 vs 鞋靴分流、领口/印花/小字/五金/光影核验表，直连 [服装虚拟试穿方案](https://apexerai.com/solutions/apparel-virtual-try-on?source=github_video_2026)）
+> - 🖼️ **白底检边、竖拍鞋靴补白与长图切图开源 Skill（Agent / 卖家可读）**：[**`skills/ecommerce-image-whitebg-slicer-preflight/SKILL.md`**](./skills/ecommerce-image-whitebg-slicer-preflight/SKILL.md)（覆盖白底 `RGB(255,255,255)` 巡边、`1200×1800` 补白适配 `2000×2000` 与 `750px/790px/970px` 长图分片切图，直连 [APEXER 免费电商浏览器工具合集](https://apexerai.com/free-tools?source=github_preflight_skill)）
 
 > *Example & Disclosure Note: The product walkthrough below uses a **24-in-1 precision ratchet screwdriver bit set in a hinged ABS organizer case with laser-etched bit size markings (Example — not a live test)** to illustrate client-side verification mechanics. Full affiliation disclosure is included at the end.*
 
