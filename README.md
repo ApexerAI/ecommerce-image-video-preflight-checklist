@@ -1,9 +1,10 @@
 # 6 Free Browser-Local Tools & Pre-Upload Checklist for E-Commerce Images (2000×2000 White Padding ZIP, RGB 255, XMP/ICC & Video Safe Zones)
 
-> **🇨🇳 中文卖家速查入口（2026 电商视觉规范 + 按张付费避坑手册）**  
-> 如果你在运营 **淘宝 / 天猫、拼多多、抖店、京东、亚马逊、Shopify 或 TikTok Shop**，可直接阅读本仓库新增的中文完整手册 👉 **[《2026 国内与跨境电商主图、详情页与视频规范速查手册（附按张付费 4 条避坑清单）》](./docs/china-crossborder-visual-guide-2026.md)**。  
-> - 6 款免登录、文件不上传本地浏览器工具合集：[APEXER 免费电商浏览器工具合集](https://apexerai.com/free-tools?source=github_guide_2026)  
-> - 透明人民币按量计费与免登录预算测算器（¥9.90 起、积分永久有效、失败不扣费）：[APEXER 官网定价页](https://apexerai.com/pricing?source=github_guide_2026)
+> **🇨🇳 中文卖家速查入口（2026 电商视觉规范 + 7 款零上传工具 + 按张付费避坑手册）**  
+> 如果你在运营 **淘宝 / 天猫、拼多多、抖店、京东、亚马逊、Shopify 或 TikTok Shop**，可直接阅读本仓库中文完整手册 👉 **[《2026 国内与跨境电商主图、详情页与视频规范速查手册（附按张付费 4 条避坑清单）》](./docs/china-crossborder-visual-guide-2026.md)**。  
+> - 7 款免登录、文件不上传本地浏览器工具合集：[APEXER 免费电商浏览器工具合集](https://apexerai.com/free-tools?source=github_guide_2026)  
+> - 新增第 7 款详情页长图切图与 ZIP 打包工具（淘宝 `750px`/京东/拼多多/Amazon A+）：[详情页长图切图与 ZIP 打包工具](https://apexerai.com/tools/detail-page-image-slicer?source=github_guide_2026) ｜ 配套指南：[电商详情页长图切图实操指南](https://apexerai.com/blog/ecommerce-detail-page-long-image-slicer-guide?source=github_guide_2026)  
+> - 透明人民币按量计费、按张避坑指南与免登录预算测算器（¥9.90 起、积分永久有效、失败不扣费）：[APEXER 官网定价页](https://apexerai.com/pricing?source=github_guide_2026) ｜ [电商 AI 做图按张付费永久积分避坑指南](https://apexerai.com/blog/ecommerce-ai-pay-as-you-go-credits-guide?source=github_guide_2026)
 
 > *Example & Disclosure Note: The product walkthrough below uses a **24-in-1 precision ratchet screwdriver bit set in a hinged ABS organizer case with laser-etched bit size markings (Example — not a live test)** to illustrate client-side verification mechanics. Full affiliation disclosure is included at the end.*
 
@@ -19,9 +20,9 @@ None of these checks require uploading unreleased SKU photos to a third-party se
 
 ---
 
-## 1. Architecture of 6 Zero-Upload Browser-Local E-Commerce Utilities
+## 1. Architecture of 7 Zero-Upload Browser-Local E-Commerce Utilities
 
-To keep pre-upload triage fast and private, the [APEXER Free Browser Tools Hub](https://apexerai.com/en/free-tools?source=github_checklist) splits these tasks into six focused browser utilities. No login is required and files never leave your device:
+To keep pre-upload triage fast and private, the [APEXER Free Browser Tools Hub](https://apexerai.com/en/free-tools?source=github_checklist) splits these tasks into seven focused browser utilities. No login is required and files never leave your device:
 
 | # | Browser-Local Tool (Zero Login, Zero Upload) | Core Seller Problem Solved | Client-Side Mechanics | Honest Boundaries to Know First |
 |---|---|---|---|---|
@@ -31,8 +32,9 @@ To keep pre-upload triage fast and private, the [APEXER Free Browser Tools Hub](
 | **4** | [Image XMP, Color Profile & EXIF Inspector](https://apexerai.com/en/tools/image-xmp-color-inspector?source=github_checklist) | Diagnose washed-out uploads, rotated portraits, and compliance XMP metadata | Binary JPEG/PNG segment parser for **read-only** `XMP dc:subject`, ICC profiles (`sRGB` / `Display P3` / `Adobe RGB` / `CMYK`), and `EXIF Orientation` | **Strictly read-only**—does not edit source files. Always verify platform disclosure & exemption rules in Seller Central. |
 | **5** | [Transparent PNG Edge Checker & sRGB JPG Compressor](https://apexerai.com/en/tools/transparent-png-edge-and-srgb-compressor?source=github_checklist) | Catch semi-transparent white fringes or fake checkerboards + compress locally to 1–5MB | Dual pure-black / pure-white backdrop toggle + client-side `1–5MB` sRGB JPG test compression & export | **Important warning: exported JPG files do not retain XMP metadata.** Re-embed XMP afterward if required. |
 | **6** | [Product Video Safe-Zone Preview](https://apexerai.com/en/tools/product-video-safe-zone-preview?source=github_checklist) | Preview multi-ratio center crops (`16:9`, `1:1`, `3:4`, `9:16`) and mobile UI margins on local MP4s | Local `<video>` dimension read + centered crop math + SVG safe-zone overlays | **Taobao product detail pages do not display `9:16`.** Margin overlays are illustrative references—always verify on a real phone. |
+| **7** | [Detail-Page Long Image Slicer & ZIP Exporter](https://apexerai.com/en/tools/detail-page-image-slicer?source=github_checklist) | Slice tall marketplace detail pages (Taobao `750px`, JD, PDD & Amazon A+ presets) with custom cut lines, `>2MB` orange file-size alerts, zero-padded sequential naming (`01.jpg`, `02.jpg`), and zero-dependency ZIP export | Per-slice offscreen Canvas rendering (bypasses `16384px` single-canvas cap) + interactive cut lines + zero-dependency STORE ZIP | Browser-local only, zero file uploads; **Canvas/JPG exports strip XMP metadata** (re-embed & verify `XMP dc:subject` whenever AI-performer disclosure applies); local slicing and exports do not guarantee marketplace approval |
 
-*All six tools are local diagnostic and export utilities. None of them guarantee marketplace review approval.*
+*All seven tools are local diagnostic, slicing, and export utilities. None of them guarantee marketplace review approval.*
 
 ---
 
@@ -89,7 +91,7 @@ If your team moves beyond pre-upload checks into producing listing main images, 
 - **Pay-As-You-Go Pricing in Exact `CNY` (No Monthly Subscription, Non-Expiring Credits)**: Explore live tiers and try the built-in zero-login **Budget & Image Yield Real-Time Estimator** on [APEXER English Pricing](https://apexerai.com/en/pricing?source=github_checklist). Bundles start from **`CNY 9.90`** (`990` regular credits, ~22–39 images on homepage/creative tools or ~6–39 on product-image design; eligible first personal recharge doubles base credits to `1,980` credits for **~44–79 images**, as low as ~`CNY 0.13`/image at the upper estimate; once per account & verified phone number) up to `CNY 4,999.00` team packs (`699,860` credits, ~15,552–27,994 images, ~`CNY 0.18`/image at upper estimate; team packs keep permanent team-owner status without first-recharge doubling). Live pre-run quotes apply, **failed runs are not charged**, and **video tasks quote live by selected model, duration, and aspect ratio without fixed clip counts** *(exact `CNY` pricing only; dynamic image ranges adjust with pricing/model rates; real-time display on the pricing page and checkout applies)*.
 
 ### Transparent Platform Boundaries
-- **Zero-Login Access**: All 6 browser utilities, `/en/solutions`, `/en/cases/*`, `/en/pricing` (including the live estimator), and English guides require zero login.
+- **Zero-Login Access**: All 7 browser utilities, `/en/solutions`, `/en/cases/*`, `/en/pricing` (including the live estimator), and English guides require zero login.
 - **Main Workbench Account**: Currently requires a **Mainland China mobile number capable of receiving SMS verification codes** to register; supports **12 interface languages** (switching UI language does not change generated output language) and **20 product-image text languages (or no text)**.
 - **Desktop AI Canvas**: Requires a desktop browser and does **not** auto-stitch individual clips into one finished video.
 
