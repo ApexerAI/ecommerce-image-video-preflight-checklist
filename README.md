@@ -1,1 +1,91 @@
-# ecommerce-image-video-preflight-checklist
+# 6 Free Browser-Local Tools & Pre-Upload Checklist for E-Commerce Images (2000×2000 White Padding ZIP, RGB 255, XMP/ICC & Video Safe Zones)
+
+> *Example & Disclosure Note: The product walkthrough below uses a **24-in-1 precision ratchet screwdriver bit set in a hinged ABS organizer case with laser-etched bit size markings (Example — not a live test)** to illustrate client-side verification mechanics. Full affiliation disclosure is included at the end.*
+
+If you list products on Amazon, Temu, Shopee, TikTok Shop, or Ozon, pre-upload visual cleanup is full of repetitive, deterministic chores:
+
+- Resizing 10 landscape SKU photos into **Amazon `2000×2000` squares with pure white `RGB(255,255,255)` padding** without slicing off edges—and bundling them into a ZIP file;
+- Checking whether a "white" background is actually `RGB(255,255,255)` instead of `RGB(248,248,248)` shadow haze;
+- Inspecting whether an image carries **Display P3 / CMYK** (which turns washed-out gray after marketplace re-encoding), **EXIF Orientation** tags (which flip portraits sideways), or structured **`XMP dc:subject`** tags;
+- Catching white halo fringes on transparent PNG cutouts before placing them on dark banners;
+- Verifying `16:9 → 9:16` product video center-crops so key specs don't get cropped out or buried under mobile HUD buttons.
+
+None of these checks require uploading unreleased SKU photos to a third-party server or creating an account. Every one of them can run **fully client-side** inside the browser using Canvas 2D, `ArrayBuffer` binary parsing, and zero-dependency ZIP assembly.
+
+---
+
+## 1. Architecture of 6 Zero-Upload Browser-Local E-Commerce Utilities
+
+To keep pre-upload triage fast and private, the [APEXER Free Browser Tools Hub](https://apexerai.com/en/free-tools?source=github_checklist) splits these tasks into six focused browser utilities. No login is required and files never leave your device:
+
+| # | Browser-Local Tool (Zero Login, Zero Upload) | Core Seller Problem Solved | Client-Side Mechanics | Honest Boundaries to Know First |
+|---|---|---|---|---|
+| **1** | [Batch E-Commerce Image Resizer & White Padding](https://apexerai.com/en/tools/ecommerce-image-batch-resizer?source=github_checklist) | Resize 1–10 images to Amazon `2000×2000` (or marketplace presets) with pure white `RGB(255,255,255)` padding + one-click ZIP download | Offscreen Canvas aspect-fit scaling + `RGB(255,255,255)` fill + zero-dependency **STORE ZIP** (`CRC32` + UTF-8 flag `0x0800`) | **Adds white padding without background removal/cutout.** **Canvas exports strip XMP metadata**—re-embed and verify `XMP dc:subject` when AI-performer disclosure applies. |
+| **2** | [E-commerce Image Size & Safe Crop Previewer](https://apexerai.com/en/tools/ecommerce-image-size-crop-preview?source=github_checklist) | Side-by-side **fit-with-padding vs. center-crop** preview across 7 marketplaces / 11 presets | Ratio & integer bounding-box geometry across Amazon, TikTok Shop, Temu, Shopee, Ozon, Taobao, and Doudian | **Ozon presets display aspect ratio only** (no invented hard pixel requirements). Upscaling tiny sources still loses sharpness. |
+| **3** | [Amazon Main Image Checker (1–10 Batch)](https://apexerai.com/en/tools/amazon-main-image-checker?source=github_checklist) | Batch-check up to 10 main images for pure white borders, framing fill, and AI-marker strings | RGBA edge sampling for `RGB(255,255,255)` + non-white bounding-box fill estimate (with slightly-below-85% alerts) + keyword scan | Border sampling does not replace zooming edges; **AI-performer check is keyword-only** (pair with Tool #4 for structured XMP). |
+| **4** | [Image XMP, Color Profile & EXIF Inspector](https://apexerai.com/en/tools/image-xmp-color-inspector?source=github_checklist) | Diagnose washed-out uploads, rotated portraits, and compliance XMP metadata | Binary JPEG/PNG segment parser for **read-only** `XMP dc:subject`, ICC profiles (`sRGB` / `Display P3` / `Adobe RGB` / `CMYK`), and `EXIF Orientation` | **Strictly read-only**—does not edit source files. Always verify platform disclosure & exemption rules in Seller Central. |
+| **5** | [Transparent PNG Edge Checker & sRGB JPG Compressor](https://apexerai.com/en/tools/transparent-png-edge-and-srgb-compressor?source=github_checklist) | Catch semi-transparent white fringes or fake checkerboards + compress locally to 1–5MB | Dual pure-black / pure-white backdrop toggle + client-side `1–5MB` sRGB JPG test compression & export | **Important warning: exported JPG files do not retain XMP metadata.** Re-embed XMP afterward if required. |
+| **6** | [Product Video Safe-Zone Preview](https://apexerai.com/en/tools/product-video-safe-zone-preview?source=github_checklist) | Preview multi-ratio center crops (`16:9`, `1:1`, `3:4`, `9:16`) and mobile UI margins on local MP4s | Local `<video>` dimension read + centered crop math + SVG safe-zone overlays | **Taobao product detail pages do not display `9:16`.** Margin overlays are illustrative references—always verify on a real phone. |
+
+*All six tools are local diagnostic and export utilities. None of them guarantee marketplace review approval.*
+
+---
+
+## 2. Walkthrough: Batching a 24-in-1 Ratchet Screwdriver Kit Without Uploads
+
+Take a realistic multi-SKU scenario: **10 landscape product photos (`1600×1066`) of a 24-in-1 precision ratchet screwdriver bit set in a hinged ABS organizer case with laser-etched bit size markings (Example — not a live test)**—open flat so all 24 chrome hex bits and the driver handle are visible across the frame.
+
+### Step A — Why `2000×2000` Fit-with-Padding Beats Center-Crop (and How Zero-Dependency STORE ZIP Works)
+If you feed a `1600×1066` open-case photo into a `1:1` center-crop, you slice off ~33% of the width—cutting right through the outer Torx and hex bit slots on both edges.
+
+Instead, a pure client-side batch resizer computes:
+
+```js
+// Illustrative client-side aspect-fit padding geometry (Example — not production code)
+function computeFitPadding(srcW, srcH, targetW, targetH) {
+  const scale = Math.min(targetW / srcW, targetH / srcH);
+  const drawW = Math.round(srcW * scale);
+  const drawH = Math.round(srcH * scale);
+  const offsetX = Math.floor((targetW - drawW) / 2);
+  const offsetY = Math.floor((targetH - drawH) / 2);
+  return { drawW, drawH, offsetX, offsetY };
+}
+```
+
+Paint the canvas solid `#FFFFFF` (`RGB(255,255,255)`), draw the scaled image centered, export via `canvas.toBlob()`, and pack 1–10 resulting blobs into a **ZIP archive using Method `0` (STORE)**—no heavy WASM or compression library needed, because JPEG/PNG payloads are already compressed. You only need standard `CRC32` checksums, the UTF-8 filename flag (`0x0800`), local headers, central directory records, and `URL.revokeObjectURL()` cleanup after download.
+
+That exact workflow is live in the zero-login [Batch E-Commerce Image Resizer & White Padding](https://apexerai.com/en/tools/ecommerce-image-batch-resizer?source=github_checklist) tool. Two engineering caveats are easy to overlook:
+1. **White padding is not background removal**: if the screwdriver kit still sits on a gray workbench, padding only adds `#FFFFFF` bars outside the original frame.
+2. **Canvas re-encoding strips metadata**: `canvas.toBlob()` writes fresh pixel streams without original XMP packets.
+
+### Step B — Running Metadata & White-Border Checks in the Right Order
+Because both Canvas resizing (Tool #1) and local sRGB JPG compression (Tool #5) strip XMP metadata, always sequence your pipeline as:
+
+1. **Compare crop vs. padding** across marketplaces in [E-commerce Image Size & Safe Crop Previewer](https://apexerai.com/en/tools/ecommerce-image-size-crop-preview?source=github_checklist);
+2. **Batch resize + white-pad to ZIP** (1–10 images) in [Batch E-Commerce Image Resizer & White Padding](https://apexerai.com/en/tools/ecommerce-image-batch-resizer?source=github_checklist);
+3. **Check PNG cutouts** (if layering isolated hex bits onto banners) on black and white backdrops in [Transparent PNG Edge Checker & sRGB JPG Compressor](https://apexerai.com/en/tools/transparent-png-edge-and-srgb-compressor?source=github_checklist), noting that exported JPGs drop XMP;
+4. **Re-embed any required AI-performer XMP metadata** on your final files, then verify structured `XMP dc:subject`, `sRGB` ICC profile, and `EXIF Orientation` in [Image XMP, Color Profile & EXIF Inspector](https://apexerai.com/en/tools/image-xmp-color-inspector?source=github_checklist);
+5. **Run a 1–10 image batch sanity pass** on white edges and framing fill in [Amazon Main Image Checker](https://apexerai.com/en/tools/amazon-main-image-checker?source=github_checklist)—remembering that soft case shadows can artificially inflate bounding-box fill estimates, so zoom edges manually;
+6. **Verify `9:16` / `3:4` / `1:1` video crops** in [Product Video Safe-Zone Preview](https://apexerai.com/en/tools/product-video-safe-zone-preview?source=github_checklist) before uploading ratchet-action clips (when cropping `16:9` to `9:16`, only ~31.6% of horizontal width survives, and Taobao product detail pages do not display `9:16`).
+
+### Step C — Three Client-Side Engineering Gotchas Worth Checking Before You Ship
+- **Color-space & orientation silent shifts**: Mobile cameras often embed `Display P3` ICC profiles and `EXIF Orientation` tags (`6` or `8`). If a marketplace strips EXIF or assumes untagged pixels are `sRGB`, anodized black ABS plastic turns muddy gray and vertical shots lie sideways. Always bake upright pixels and convert to `sRGB` before batching.
+- **Shadow inflation vs. pale edges**: Automated bounding-box framing checks treat soft drop shadows under the ABS case as foreground pixels (inflating the fill percentage), while bright highlights on chrome hex bits can merge into `#FFFFFF` borders. Treat local framing scores as triage signals and zoom edges manually.
+- **Object-URL memory cleanup**: When previewing 10 high-resolution SKU images or multi-megabyte MP4 clips in one tab, release every temporary blob URL with `URL.revokeObjectURL()` on replace or unmount to keep low-RAM laptops responsive.
+
+---
+
+## 3. When You Need Full Production Assets: Workflows, Real Output Records & Transparent Pricing
+
+If your team moves beyond pre-upload checks into producing listing main images, detail sets, or multi-shot product videos, **APEXER** ([About & Official Entity](https://apexerai.com/en/about?source=github_checklist) — operated by `杭州艾普智象科技有限公司`; **an AI product image, product video, and desktop AI Canvas workbench for cross-border sellers, NOT a CRM, sales lead-generation tool, or customer-support bot**) provides dedicated zero-login workflow guides and factual production case records:
+
+- **Marketplace Solutions**: [E-Commerce AI Visual Solutions Hub](https://apexerai.com/en/solutions?source=github_checklist), including [Shopify & DTC Storefront AI Visual Workflow](https://apexerai.com/en/solutions/shopify-dtc-sellers?source=github_checklist), [Mainland China E-Commerce AI Visual Workflow](https://apexerai.com/en/solutions/china-ecommerce-sellers?source=github_checklist), and [Temu & Shopee Cross-Border AI Visual Workflow](https://apexerai.com/en/solutions/temu-shopee-sellers?source=github_checklist);
+- **Factual Production Case Records (`8BitDo`, 2026-11-03 — deliverables documented with zero fabricated CTR/conversion claims)**: [5× 1:1 2K Main Images Case](https://apexerai.com/en/cases/product-main-images?source=github_checklist) and [10× 9:16 2K Detail-Page Case](https://apexerai.com/en/cases/detail-page-images?source=github_checklist);
+- **Pay-As-You-Go Pricing in Exact `CNY` (No Monthly Subscription, Non-Expiring Credits)**: Explore live tiers and try the built-in zero-login **Budget & Image Yield Real-Time Estimator** on [APEXER English Pricing](https://apexerai.com/en/pricing?source=github_checklist). Bundles start from **`CNY 9.90`** (`990` regular credits, ~22–39 images on homepage/creative tools or ~6–39 on product-image design; eligible first personal recharge doubles base credits to `1,980` credits for **~44–79 images**, as low as ~`CNY 0.13`/image at the upper estimate; once per account & verified phone number) up to `CNY 4,999.00` team packs (`699,860` credits, ~15,552–27,994 images, ~`CNY 0.18`/image at upper estimate; team packs keep permanent team-owner status without first-recharge doubling). Live pre-run quotes apply, **failed runs are not charged**, and **video tasks quote live by selected model, duration, and aspect ratio without fixed clip counts** *(exact `CNY` pricing only; dynamic image ranges adjust with pricing/model rates; real-time display on the pricing page and checkout applies)*.
+
+### Transparent Platform Boundaries
+- **Zero-Login Access**: All 6 browser utilities, `/en/solutions`, `/en/cases/*`, `/en/pricing` (including the live estimator), and English guides require zero login.
+- **Main Workbench Account**: Currently requires a **Mainland China mobile number capable of receiving SMS verification codes** to register; supports **12 interface languages** (switching UI language does not change generated output language) and **20 product-image text languages (or no text)**.
+- **Desktop AI Canvas**: Requires a desktop browser and does **not** auto-stitch individual clips into one finished video.
+
+*Disclosure: I am affiliated with APEXER (`https://apexerai.com/en/about?source=github_checklist`). Local pre-checks and exports are diagnostic aids and do not guarantee marketplace review approval.*
