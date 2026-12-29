@@ -1,4 +1,4 @@
-# 6 Free Browser-Local Tools & Pre-Upload Checklist for E-Commerce Images (2000×2000 White Padding ZIP, RGB 255, XMP/ICC & Video Safe Zones)
+# 7 Free Browser-Local Tools & Pre-Upload Checklist for E-Commerce Images (2000×2000 White Padding ZIP, RGB 255, XMP/ICC & Video Safe Zones)
 
 > **🇨🇳 中文卖家速查入口（2026 电商视觉规范 + 7 款零上传工具 + 按张付费避坑手册）**  
 > 如果你在运营 **淘宝 / 天猫、拼多多、抖店、京东、亚马逊、Shopify 或 TikTok Shop**，可直接阅读本仓库中文完整手册 👉 **[《2026 国内与跨境电商主图、详情页与视频规范速查手册（附按张付费 4 条避坑清单）》](./docs/china-crossborder-visual-guide-2026.md)**。  
@@ -97,7 +97,7 @@ If your team moves beyond pre-upload checks into producing listing main images, 
 
 ### Transparent Platform Boundaries
 - **Zero-Login Access**: All 7 browser utilities, `/en/solutions`, `/en/cases/*`, `/en/pricing` (including the live estimator), and English guides require zero login.
-- **Main Workbench Account**: Currently requires a **Mainland China mobile number capable of receiving SMS verification codes** to register; supports **12 interface languages** (switching UI language does not change generated output language) and **20 product-image text languages (or no text)**.
+- **Main Workbench Account**: Currently requires a **Mainland China mobile number capable of receiving SMS verification codes** to register; supports **15 interface languages** (switching UI language does not change generated output language) and **20 product-image text languages (or no text)**.
 - **Desktop AI Canvas**: Requires a desktop browser and does **not** auto-stitch individual clips into one finished video.
 
 *Disclosure: I am affiliated with APEXER (`https://apexerai.com/en/about?source=github_checklist`). Local pre-checks and exports are diagnostic aids and do not guarantee marketplace review approval.*
