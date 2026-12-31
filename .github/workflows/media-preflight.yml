@@ -1,0 +1,104 @@
+name: Preflight CLI CI
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    name: Preflight CLI (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version:
+          - "3.10"
+          - "3.11"
+          - "3.12"
+    steps:
+      - name: Checkout repository (read-only, no persisted credentials)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Print interpreter version
+        shell: bash
+        run: python3 --version
+
+      - name: Run unittest suite and verify all 10 qualified test methods
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u -m unittest discover -s tests -v 2>&1 | tee /tmp/unittest_output.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          log = Path("/tmp/unittest_output.log").read_text(encoding="utf-8")
+          required_core = [
+              ("PreflightCliTestSuite", "test_whitebg_pass_fixture"),
+              ("PreflightCliTestSuite", "test_whitebg_fail_fixture"),
+              ("PreflightCliTestSuite", "test_metadata_warns_p3_gps_orientation_and_detects_xmp"),
+              ("PreflightCliTestSuite", "test_metadata_clean_png_passes"),
+              ("PreflightCliTestSuite", "test_safezone_tiktok_16x9_to_9x16_retention"),
+              ("PreflightCliTestSuite", "test_safezone_taobao_detail_blocks_9x16"),
+          ]
+          required_boundary = [
+              ("PreflightBoundaryRegressionSuite", "test_metadata_rejects_empty_and_unknown_files"),
+              ("PreflightBoundaryRegressionSuite", "test_metadata_rejects_truncated_jpeg_header"),
+              ("PreflightBoundaryRegressionSuite", "test_whitebg_rejects_non_png_and_bad_thresholds"),
+              ("PreflightBoundaryRegressionSuite", "test_safezone_rejects_invalid_dimensions_and_same_paths"),
+          ]
+
+          def check_group(items):
+              problems = []
+              for cls_name, method in items:
+                  pat = (
+                      rf"(?m)^{re.escape(method)} "
+                      rf"\(test_preflight_cli\.{re.escape(cls_name)}"
+                      rf"(?:\.{re.escape(method)})?\) \.\.\. ok\s*$"
+                  )
+                  hits = re.findall(pat, log)
+                  if len(hits) != 1:
+                      problems.append(f"{cls_name}.{method}(hits={len(hits)})")
+              return problems
+
+          bad_core = check_group(required_core)
+          bad_boundary = check_group(required_boundary)
+          if bad_core or bad_boundary:
+              print(
+                  f"ERROR: qualified test check failed (core={bad_core}, boundary={bad_boundary})",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          if re.search(r"skipped=|expected failures=", log):
+              print("ERROR: unexpected skipped or xfail tests detected", file=sys.stderr)
+              sys.exit(1)
+          expected_min = len(required_core) + len(required_boundary)
+          m = re.search(r"(?m)^Ran (\d+) tests? in ", log)
+          if not m or int(m.group(1)) < expected_min:
+              print("ERROR: discovered test count below required 10-test baseline", file=sys.stderr)
+              sys.exit(1)
+          if not re.search(r"(?m)^OK\s*$", log):
+              print("ERROR: final unittest OK summary line not found", file=sys.stderr)
+              sys.exit(1)
+          print(f"VERIFIED_CORE_TESTS_OK: {len(required_core)}/{len(required_core)}")
+          print(f"VERIFIED_BOUNDARY_TESTS_OK: {len(required_boundary)}/{len(required_boundary)} (total_ran={m.group(1)})")
+          PY
