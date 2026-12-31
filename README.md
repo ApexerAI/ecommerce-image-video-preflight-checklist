@@ -25,6 +25,44 @@ None of these checks require uploading unreleased SKU photos to a third-party se
 
 ---
 
+## Quickstart: Zero-Dependency Python 3.10+ Preflight CLI (MIT License)
+
+These command-line tools use the Python 3.10+ standard library (including `zlib`) with no third-party Python packages required. The PNG white-background checker supports 8-bit non-interlaced PNG color types `0` (grayscale), `2` (RGB), and `6` (RGBA) using bounded decompression and row-by-row reconstruction; the metadata inspector checks JPEG/PNG container structure and selected EXIF/ICC/XMP hints only (it does not decode image pixel streams or certify that a file contains no location data); the video tool prints a suggested POSIX FFmpeg command (running that command separately requires a compatible FFmpeg installation with `libx264`).
+
+### Normal Zero-Exit Flow
+
+Use a fresh directory. If any of the three target files already exists, generation exits `3` unless you pass `--force`. The generated fixtures contain two synthetic 120x120 PNGs and one minimal 1x1 synthetic grayscale JPEG carrying Orientation 6, a 56-byte EXIF TIFF with a GPS sub-IFD containing only a `GPSVersionID` entry (no location coordinates), XMP keyword markup, and a Display P3 ICC profile text hint:
+
+```bash
+python3 scripts/generate_test_fixtures.py --out fixtures
+python3 -m unittest discover -s tests -v
+python3 scripts/check_main_image_whitebg.py fixtures/pass_whitebg.png --json
+python3 scripts/inspect_media_metadata.py fixtures/pass_whitebg.png --fail-on-warnings
+python3 scripts/inspect_media_metadata.py fixtures/warn_p3_gps_xmp.jpg
+python3 scripts/generate_video_safezone_ffmpeg.py --preset tiktok_shop_9x16 --input master.mp4 --output preview.mp4
+```
+
+### Independent Negative-Case Examples (Non-Zero CI Gate Exit Codes)
+
+Run each negative example separately (do not paste into a `set -e` shell expecting exit `0`):
+
+1. Off-white `#FAFAFA` / low-fill PNG (expected exit code **`1`**):
+```bash
+python3 scripts/check_main_image_whitebg.py fixtures/fail_offwhite_small.png --json
+```
+
+2. Metadata strict mode on synthetic warning JPEG (expected exit code **`2`**):
+```bash
+python3 scripts/inspect_media_metadata.py fixtures/warn_p3_gps_xmp.jpg --fail-on-warnings
+```
+
+> **Exit-Code Policy**: Use a fresh directory. If any of the three target files already exists, generation exits `3` unless you pass `--force`. The white-background check returns `1` when a supported image fails its checks. The metadata inspector can report warnings and still return `0`. With `--fail-on-warnings`, those warnings return `2`. File and format errors handled by the inspectors return `3`. Argument parsing can also return `2`. Check the JSON result and the diagnostic output before interpreting the exit code.
+
+- **Companion Zero-Upload Browser Suite (Free, No Login)**: [https://apexerai.com/en/free-tools?source=github_v11](https://apexerai.com/en/free-tools?source=github_v11) (files are processed locally in the browser; the CLI itself makes no network requests).
+- **License & Scope**: Repository files are released under the [MIT License](./LICENSE) (does not extend to FFmpeg or external marketplace guidelines). These technical checks do not guarantee marketplace listing approval.
+
+---
+
 ## 1. Architecture of 7 Zero-Upload Browser-Local E-Commerce Utilities
 
 To keep pre-upload triage fast and private, the [APEXER Free Browser Tools Hub](https://apexerai.com/en/free-tools?source=github_checklist) splits these tasks into seven focused browser utilities. No login is required and files never leave your device:
